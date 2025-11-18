@@ -148,7 +148,7 @@ const buildRelationDescriptors = (relations) => {
  */
 const resolveExcelConfig = (strapi) => {
   /** @type {{ config?: ExcelConfigMap } | undefined} */
-  const pluginConfig = strapi.config.get('plugin::strapi-plugin-excel-export-2024');
+  const pluginConfig = strapi.config.get('plugin::strapi-plugin-excel-export');
   if (pluginConfig) {
     return pluginConfig;
   }

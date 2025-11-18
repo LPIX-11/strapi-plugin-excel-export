@@ -11,7 +11,7 @@ This plugin allows users to extract data easily from strapi backend into **.xlsx
 ## How to install
 
 1.  Go into your strapi project.
-2.  Install the plugin using the command `npm i strapi-plugin-excel-export-2024` or `yarn add strapi-plugin-excel-export-2024`
+2.  Install the plugin using the command `npm i strapi-plugin-excel-export` or `yarn add strapi-plugin-excel-export`
 3.  The plugin will be added to your strapi project.
 
 ## How to use

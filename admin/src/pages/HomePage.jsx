@@ -32,7 +32,7 @@ export const HomePage = () => {
     const load = async () => {
       try {
         const res = await axios.get(
-          "/strapi-plugin-excel-export-2024/get/dropdown/values"
+          "/strapi-plugin-excel-export/get/dropdown/values"
         );
         setDropDownData(res.data);
       } catch (e) {
@@ -64,7 +64,7 @@ export const HomePage = () => {
     try {
       const offset = (page - 1) * size;
       const res = await axios.get(
-        "/strapi-plugin-excel-export-2024/get/table/data",
+        "/strapi-plugin-excel-export/get/table/data",
         {
           params: { uid, limit: size, offset },
         }
@@ -106,7 +106,7 @@ export const HomePage = () => {
 
     try {
       const res = await axios.get(
-        "/strapi-plugin-excel-export-2024/download/excel",
+        "/strapi-plugin-excel-export/download/excel",
         {
           responseType: "arraybuffer",
           params: { uid: selectedValue },
