@@ -282,12 +282,17 @@ const excelExportController = ({ strapi }) => ({
 
     const query = await this.restructureObject(collectionConfig, uid, limit, offset);
 
+    console.log(collectionConfig)
+    console.log(query)
+
     const [entities, totalCount] = await Promise.all([
       strapi.db.query(uid).findMany(query),
       strapi.db.query(uid).count({ where: query.where }),
     ]);
 
     const relationDescriptors = buildRelationDescriptors(collectionConfig.relation || {});
+
+    console.log(relationDescriptors)
 
     const header = [
       ...(collectionConfig.columns || []),
@@ -408,10 +413,23 @@ const excelExportController = ({ strapi }) => ({
     const populate = {};
 
     // Populate each top-level relation; nested stuff is handled when flattening
-    Object.keys(collectionConfig.relation || {}).forEach((relationKey) => {
-      populate[relationKey] = true;
-    });
+    Object.entries(collectionConfig.relation || {}).forEach(
+      ([relationKey, relationConfig]) => {
+        // If the relation has nested relations → build nested populate
+        if (relationConfig.relation) {
+          const nested = {};
+          Object.entries(relationConfig.relation).forEach(([childKey]) => {
+            nested[childKey] = true;
+          });
+          populate[relationKey] = { populate: nested };
+        }
 
+        // If the relation has no nested relations → simple populate: true
+        else {
+          populate[relationKey] = true;
+        }
+      }
+    );
     /** @type {{ [key: string]: 'asc' | 'desc' }} */
     const orderBy = { id: 'desc' };
 
@@ -441,6 +459,8 @@ const excelExportController = ({ strapi }) => ({
     if (typeof offset === 'number') {
       query.offset = offset;
     }
+
+    console.log(query)
 
     return query;
   },
