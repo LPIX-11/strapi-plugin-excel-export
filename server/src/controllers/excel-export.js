@@ -282,17 +282,12 @@ const excelExportController = ({ strapi }) => ({
 
     const query = await this.restructureObject(collectionConfig, uid, limit, offset);
 
-    console.log(collectionConfig)
-    console.log(query)
-
     const [entities, totalCount] = await Promise.all([
       strapi.db.query(uid).findMany(query),
       strapi.db.query(uid).count({ where: query.where }),
     ]);
 
     const relationDescriptors = buildRelationDescriptors(collectionConfig.relation || {});
-
-    console.log(relationDescriptors)
 
     const header = [
       ...(collectionConfig.columns || []),
@@ -459,8 +454,6 @@ const excelExportController = ({ strapi }) => ({
     if (typeof offset === 'number') {
       query.offset = offset;
     }
-
-    console.log(query)
 
     return query;
   },
