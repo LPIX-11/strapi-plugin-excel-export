@@ -1,6 +1,6 @@
 {
   "name": "@sonatel/strapi-plugin-excel-export",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "A strapi plugin used which can be used to download data in xlsx format",
   "strapi": {
     "name": "strapi-plugin-excel-export",
