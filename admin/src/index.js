@@ -17,6 +17,12 @@ export default {
 
         return App;
       },
+      permissions: [
+        {
+          action: 'plugin::strapi-plugin-excel-export.access', // ✅ Restrict access based on Strapi permissions
+          subject: null,
+        },
+      ],
     });
 
     app.registerPlugin({

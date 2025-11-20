@@ -155,6 +155,9 @@ const resolveExcelConfig = (strapi) => {
 
   /** @type {{ config?: ExcelConfigMap } | undefined} */
   const legacyConfig = strapi.config.get('excel');
+  console.log('legacyConfig')
+  console.log(legacyConfig)
+  console.log("legacyConfig")
   if (legacyConfig && legacyConfig.config) {
     return legacyConfig.config;
   }
