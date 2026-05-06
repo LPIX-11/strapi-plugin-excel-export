@@ -1,0 +1,9 @@
+dist/
+build/
+coverage/
+node_modules/
+yarn.lock
+package-lock.json
+*.min.js
+*.min.css
+admin/src/translations/
