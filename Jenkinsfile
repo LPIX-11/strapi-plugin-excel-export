@@ -135,9 +135,32 @@ pipeline {
       }
     }
 
+    stage('📦 Install') {
+      steps {
+        sh "yarn install --frozen-lockfile"
+      }
+    }
+
+    stage('🧹 Lint') {
+      steps {
+        sh "yarn lint"
+        sh "yarn format:check"
+      }
+    }
+
+    stage('🧪 Test') {
+      steps {
+        sh "yarn test --ci --coverage"
+      }
+      post {
+        always {
+          archiveArtifacts artifacts: 'coverage/**', allowEmptyArchive: true
+        }
+      }
+    }
+
     stage('🏗️ [NEXUS] Build') {
       steps {
-        sh "yarn install"
         sh "yarn build"
         sh "ls -l dist"
       }

@@ -1,47 +1,55 @@
 {
   "name": "@sonatel/strapi-plugin-excel-export",
-  "version": "1.0.9",
-  "description": "A strapi plugin used which can be used to download data in xlsx format",
+  "version": "2.0.0",
+  "description": "Strapi v5 plugin to configure and run admin-driven Excel exports of any collection, with full RBAC.",
   "strapi": {
     "name": "strapi-plugin-excel-export",
-    "description": "A strapi plugin used which can be used to download data in xlsx format.",
+    "description": "Configure and run admin-driven Excel exports, gated by Strapi RBAC.",
     "kind": "plugin",
     "displayName": "Excel Export"
   },
   "dependencies": {
     "exceljs": "^4.4.0",
-    "react-data-table-component": "^7.6.2"
+    "http-errors-plus": "^1.0.3"
   },
-
   "devDependencies": {
-    "@strapi/strapi": "^5.30.1",
-    "@strapi/sdk-plugin": "^5.3.2",
-
+    "@babel/preset-env": "^7.25.0",
+    "@babel/preset-react": "^7.25.0",
     "@strapi/design-system": "^2.0.0-rc.30",
     "@strapi/icons": "^2.0.0-rc.30",
-    "react-intl": "^7.1.14",
-
+    "@strapi/sdk-plugin": "^5.3.2",
+    "@strapi/strapi": "^5.30.1",
+    "@testing-library/jest-dom": "^6.4.0",
+    "@testing-library/react": "^16.0.0",
+    "babel-jest": "^30.0.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.30.0",
+    "eslint-plugin-jest": "^28.8.0",
+    "eslint-plugin-react": "^7.36.0",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "husky": "^9.1.0",
+    "jest": "^30.0.0",
+    "jest-environment-jsdom": "^30.0.0",
+    "lint-staged": "^15.2.0",
     "prettier": "^3.6.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-intl": "^7.1.14",
     "react-router-dom": "^6.30.1",
     "styled-components": "^6.1.19"
   },
-
   "peerDependencies": {
-    "@strapi/strapi": "^5.30.1",
-    "@strapi/sdk-plugin": "^5.3.2",
-
     "@strapi/design-system": "^2.0.0-rc.30",
     "@strapi/icons": "^2.0.0-rc.30",
-    "react-intl": "^7.1.14",
-
+    "@strapi/sdk-plugin": "^5.3.2",
+    "@strapi/strapi": "^5.30.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-intl": "^7.1.14",
     "react-router-dom": "^6.30.1",
     "styled-components": "^6.1.19"
   },
-
   "authors": [
     {
       "name": "Vinu Babu",
@@ -61,9 +69,28 @@
     "build": "strapi-plugin build",
     "watch": "strapi-plugin watch",
     "watch:link": "strapi-plugin watch:link",
-    "verify": "strapi-plugin verify"
+    "verify-plugin": "strapi-plugin verify",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "verify": "yarn lint && yarn format:check && yarn test && yarn build",
+    "prepare": "husky"
   },
-  "main": "dist/server/index.js",
+  "lint-staged": {
+    "*.{js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "main": "./dist/server/index.js",
+  "module": "./dist/server/index.mjs",
   "exports": {
     "./package.json": "./package.json",
     "./strapi-admin": {
@@ -81,8 +108,8 @@
   },
   "files": [
     "dist/**",
-    "REAMDME.md",
-    "LICENCE"
+    "README.md",
+    "LICENSE"
   ],
   "repository": {
     "type": "git",
@@ -90,10 +117,13 @@
   },
   "keywords": [
     "strapi",
-    "strapi-excel-download",
+    "strapi-plugin",
+    "strapi-v5",
     "excel",
-    "excel-download",
-    "excel-export"
+    "excel-export",
+    "xlsx",
+    "rbac",
+    "data-export"
   ],
   "bugs": {
     "url": "https://github.com/vinubabu323/strapi-plugin-excel-export/issues"
