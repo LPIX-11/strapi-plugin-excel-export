@@ -1,11 +1,15 @@
-// src/plugins/excel-export/server/controllers/index.js
-import excelExportController from './excel-export.js';
-
 /**
- * Strapi v5 controller registry for the excel-export plugin.
+ * @file Controller registry. Names here must match the `handler:` strings
+ * referenced by routes (e.g. `export.preview`, `config.list`).
  */
-const controllers = {
-  'excel-export': excelExportController,
-};
+import auditController from './audit.controller.js';
+import configController from './config.controller.js';
+import exportController from './export.controller.js';
+import metaController from './meta.controller.js';
 
-export default controllers;
+export default {
+  audit: auditController,
+  export: exportController,
+  config: configController,
+  meta: metaController,
+};

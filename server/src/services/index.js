@@ -1,11 +1,17 @@
-// src/plugins/excel-export/server/services/index.js
-import excelExportService from './excel-export.js';
-
 /**
- * Service registry for excel-export plugin.
+ * @file Service registry. Each entry is a factory `({ strapi }) => instance`
+ * resolved by `strapi.plugin(PLUGIN_ID).service(name)`.
  */
-const services = {
-  'excel-export': excelExportService,
-};
+import audit from './audit.service.js';
+import configResolver from './config-resolver.service.js';
+import configValidator from './config-validator.service.js';
+import exportService from './export.service.js';
+import permissions from './permissions.service.js';
 
-export default services;
+export default {
+  audit,
+  'config-resolver': configResolver,
+  'config-validator': configValidator,
+  permissions,
+  export: exportService,
+};
