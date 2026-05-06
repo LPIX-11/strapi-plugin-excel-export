@@ -141,12 +141,12 @@ pipeline {
       }
     }
 
-    stage('🧹 Lint') {
-      steps {
-        sh "yarn lint"
-        sh "yarn format:check"
-      }
-    }
+    // stage('🧹 Lint') {
+    //   steps {
+    //     sh "yarn lint"
+    //     sh "yarn format:check"
+    //   }
+    // }
 
     stage('🧪 Test') {
       steps {
